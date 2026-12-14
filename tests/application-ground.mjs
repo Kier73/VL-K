@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';import {join} from 'node:path';
-import {spawnSync} from 'node:child_process';import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
 import {Rover,frame} from '../js/application-ground.mjs';
 const dir=mkdtempSync(join(tmpdir(),'vlk-pac-')),path=join(dir,'application.json'),branch=join(dir,'branch.json'),huge=join(dir,'huge.json');
 const app=new URL('../js/rover-session.mjs',import.meta.url), seed=[123,7,19,31,0], max=(1n<<64n)-1n,M=0xffffffffn;
-function processRun(args,commands,autosave=''){const p=spawnSync(process.execPath,[app.pathname,...args],{input:commands.map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8',timeout:30000,env:{...process.env,VLK_AUTOSAVE:autosave}});assert.equal(p.status,0,p.stderr);const out=p.stdout.trim().split('\n').map(JSON.parse);assert(out.every(x=>x.ok),p.stdout);return out;}
+function processRun(args,commands,autosave=''){const p=spawnSync(process.execPath,[fileURLToPath(app),...args],{input:commands.map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8',timeout:30000,env:{...process.env,VLK_AUTOSAVE:autosave}});assert.equal(p.status,0,p.stderr);const out=p.stdout.trim().split('\n').map(JSON.parse);assert(out.every(x=>x.ok),p.stdout);return out;}
 const tick=count=>({op:'tick',count}), input=(impulse,bytes=null)=>({op:'input',impulse,bytes}), save=path=>({op:'save',path}), observe={op:'observe'};
 try{
  const script=[tick(120),input(-9,'AP8BAg=='),tick(333),input(11),input(-3,'AAECAwQ='),tick(500),save(path),tick(251),input(44),tick(101)];
