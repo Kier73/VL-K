@@ -1,0 +1,11 @@
+# Enforce LF line endings for VL-K kernel programs, CLI launchers, shell harnesses, and Makefiles
+# so cross-platform Windows/WSL2/Linux test runs execute deterministically (OPP_06).
+bin/* text eol=lf
+*.vlk text eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+
