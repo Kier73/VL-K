@@ -78,20 +78,7 @@
     "schema": "vlk.guest-program.result.v1",
     "type": "object"
   },
-  "intention": {
-    "domain": "execution-receipt-verification",
-    "goal": "Verify loop receipts against guest program identity, register state, program counter, and tick count.",
-    "operations": [
-      "verify-loop-receipt",
-      "check-register-state",
-      "seal-program-lineage"
-    ],
-    "tags": [
-      "peer-export",
-      "strict-envelope",
-      "reversible-execution"
-    ]
-  },
+  "intention": "Verify loop receipts against guest program identity, register state, program counter, and tick count. Domain: execution-receipt-verification. Operations: verify-loop-receipt, check-register-state, seal-program-lineage. Tags: peer-export, strict-envelope, reversible-execution.",
   "invariants": [
     "deterministic",
     "fail_closed",
@@ -142,7 +129,7 @@
     "created_at": "2026-12-30T03:36:47.735Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "166a4a02d56b56bb7db22b0b58e716ea5f22c568945354607d01c2610f68c915",
+    "envelope_sha256": "3c9de0790cf4b95c2e6b6cceb88b7bb1ad7de79efccf22f80d52770a399976ae",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/VL-K",
