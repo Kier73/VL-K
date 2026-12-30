@@ -1,0 +1,194 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "linux"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": true
+  },
+  "dependencies": [
+    {
+      "identity": "ecpu.byzantine-dag-fabric",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    },
+    {
+      "identity": "istar.holonomy-seal-verifier",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "loop_receipt:verify",
+      "id": "loop-receipt-verifier",
+      "kind": "python_callable",
+      "name": "loop-receipt-verifier",
+      "path": "python/loop_receipt.py",
+      "pythonpath": [
+        "python"
+      ],
+      "sha256": "51e8b092581579945c18a5472c685efdde59e951b30c05f09f52e12ef0b1d1fb",
+      "size_bytes": 1770
+    }
+  ],
+  "identity": "vlk.loop-receipt-verifier",
+  "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "pc": "int",
+      "registers": "list",
+      "result_digest": "str",
+      "ticks": "int"
+    },
+    "media_type": "application/json",
+    "properties": {
+      "pc": {
+        "type": "integer"
+      },
+      "registers": {
+        "type": "array"
+      },
+      "result_digest": {
+        "type": "string"
+      },
+      "ticks": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "result_digest",
+      "registers",
+      "pc",
+      "ticks"
+    ],
+    "required_fields": [
+      "result_digest",
+      "registers",
+      "pc",
+      "ticks"
+    ],
+    "required_invariants": [
+      "reversible-state",
+      "content_addressed"
+    ],
+    "schema": "vlk.guest-program.result.v1",
+    "type": "object"
+  },
+  "intention": {
+    "domain": "execution-receipt-verification",
+    "goal": "Verify loop receipts against guest program identity, register state, program counter, and tick count.",
+    "operations": [
+      "verify-loop-receipt",
+      "check-register-state",
+      "seal-program-lineage"
+    ],
+    "tags": [
+      "peer-export",
+      "strict-envelope",
+      "reversible-execution"
+    ]
+  },
+  "invariants": [
+    "deterministic",
+    "fail_closed",
+    "zero_float",
+    "tamper_evident",
+    "content_addressed"
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "program_digest": "str",
+      "receipt_digest": "str",
+      "valid": "bool"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "fail_closed",
+      "zero_float",
+      "tamper_evident"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "program_digest": {
+        "type": "string"
+      },
+      "receipt_digest": {
+        "type": "string"
+      },
+      "valid": {
+        "type": "boolean"
+      }
+    },
+    "provided_fields": [
+      "valid",
+      "receipt_digest",
+      "program_digest"
+    ],
+    "required": [
+      "valid",
+      "receipt_digest",
+      "program_digest"
+    ],
+    "schema": "vlk.loop-receipt.verdict.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:36:47.735Z",
+    "created_by": "Kier73 capability mesh",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "29ff1acf4a9db0da52dad81bd0e057e54ba47dae0189ec7e3cbf15f6df43629c",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/VL-K",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1048576,
+    "max_memory_bytes": 67108864,
+    "max_memory_mb": 64,
+    "max_time_ms": 30000,
+    "max_wall_seconds": 30,
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/VL-K",
+  "source_revision": "fb52f7a654aed5aa14eb6d32c14233ac4a2b227d",
+  "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "ccd976c860506fc70535c40fb01af9e14a2e3405520152ea762465518623793f",
+    "evidence_record": {
+      "artifact_path": "python/loop_receipt.py",
+      "artifact_sha256": "51e8b092581579945c18a5472c685efdde59e951b30c05f09f52e12ef0b1d1fb",
+      "job_id": 158246229515,
+      "repository": "Kier73/VL-K",
+      "source_revision": "fb52f7a654aed5aa14eb6d32c14233ac4a2b227d",
+      "test_suite": "tests/k1_native.py",
+      "test_suite_sha256": "8ce82d385abd58cbcf2d2ec1aff078d277d94aeb39edf81bc7e7df477db01882",
+      "workflow_conclusion": "success",
+      "workflow_log_sha256": "974ea65de0c287edd3842be4e15de788c264d9c7ec43e857ad856e151fe27820",
+      "workflow_run_id": 51231646725
+    },
+    "evidence_sha256": "ccd976c860506fc70535c40fb01af9e14a2e3405520152ea762465518623793f",
+    "failed_count": 0,
+    "passed": true,
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/k1_native.py",
+      "run:51231646725:success"
+    ],
+    "verifier": "GitHub Actions",
+    "workflow_run_id": 51231646725,
+    "workflow_url": "https://github.com/Kier73/VL-K/actions/runs/51231646725"
+  },
+  "version": "1.0.0"
+}
