@@ -31,7 +31,7 @@
       "pythonpath": [
         "python"
       ],
-      "sha256": "51e8b092581579945c18a5472c685efdde59e951b30c05f09f52e12ef0b1d1fb",
+      "sha256": "44d6d402f4a8663fa71e8466ac6a2c7f3a3ce7589d2535626053dbab12747406",
       "size_bytes": 1770
     }
   ],
@@ -142,7 +142,7 @@
     "created_at": "2026-12-30T03:36:47.735Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "29ff1acf4a9db0da52dad81bd0e057e54ba47dae0189ec7e3cbf15f6df43629c",
+    "envelope_sha256": "97a775c2a712614f43c71bfbef69a005add52b4f0998f27cc0377bdf89ae113e",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/VL-K",
@@ -165,20 +165,20 @@
   "source_revision": "fb52f7a654aed5aa14eb6d32c14233ac4a2b227d",
   "verification_evidence": {
     "checks_passed": 1,
-    "evidence_digest": "ccd976c860506fc70535c40fb01af9e14a2e3405520152ea762465518623793f",
+    "evidence_digest": "63e7c6d589f1b23ecfe963423ce4eb26c59cf5035813c395674c70fa94ac8c27",
     "evidence_record": {
       "artifact_path": "python/loop_receipt.py",
-      "artifact_sha256": "51e8b092581579945c18a5472c685efdde59e951b30c05f09f52e12ef0b1d1fb",
+      "artifact_sha256": "44d6d402f4a8663fa71e8466ac6a2c7f3a3ce7589d2535626053dbab12747406",
       "job_id": 158246229515,
       "repository": "Kier73/VL-K",
       "source_revision": "fb52f7a654aed5aa14eb6d32c14233ac4a2b227d",
       "test_suite": "tests/k1_native.py",
-      "test_suite_sha256": "8ce82d385abd58cbcf2d2ec1aff078d277d94aeb39edf81bc7e7df477db01882",
+      "test_suite_sha256": "db35a3b711474f456ae64c7b992716926910849020cc2587beb522f116d95745",
       "workflow_conclusion": "success",
       "workflow_log_sha256": "974ea65de0c287edd3842be4e15de788c264d9c7ec43e857ad856e151fe27820",
       "workflow_run_id": 51231646725
     },
-    "evidence_sha256": "ccd976c860506fc70535c40fb01af9e14a2e3405520152ea762465518623793f",
+    "evidence_sha256": "63e7c6d589f1b23ecfe963423ce4eb26c59cf5035813c395674c70fa94ac8c27",
     "failed_count": 0,
     "passed": true,
     "status": "VERIFIED",
