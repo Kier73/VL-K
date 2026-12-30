@@ -73,20 +73,7 @@
     "schema": "vlk.guest-program.request.v1",
     "type": "object"
   },
-  "intention": {
-    "domain": "reversible-kernel",
-    "goal": "Execute bounded guest instruction traces with reversible register-state transitions.",
-    "operations": [
-      "step-guest-program",
-      "advance-program-counter",
-      "emit-state-digest"
-    ],
-    "tags": [
-      "peer-export",
-      "strict-envelope",
-      "reversible-execution"
-    ]
-  },
+  "intention": "Execute bounded guest instruction traces with reversible register-state transitions. Domain: reversible-kernel. Operations: step-guest-program, advance-program-counter, emit-state-digest. Tags: peer-export, strict-envelope, reversible-execution.",
   "invariants": [
     "reversible-state",
     "bounded",
@@ -143,7 +130,7 @@
     "created_at": "2026-12-30T03:36:47.735Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "c4837e70a01a9678a28bc0008aaf408e9722029185f5c17c9d2afc64a1c97480",
+    "envelope_sha256": "093aa9f8cc895864ccf7127ab1df4f68679276a9d4bb27610f417d4bffbfe473",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/VL-K",
