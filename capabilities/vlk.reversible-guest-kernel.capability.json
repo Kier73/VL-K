@@ -1,0 +1,182 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "linux"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": true
+  },
+  "dependencies": [
+    {
+      "identity": "rcpu.reversible-triplet-compiler",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    },
+    {
+      "identity": "ecpu.byzantine-dag-fabric",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vlk:Kernel",
+      "id": "reversible-guest-kernel",
+      "kind": "python_callable",
+      "name": "reversible-guest-kernel",
+      "path": "python/vlk.py",
+      "pythonpath": [
+        "python"
+      ],
+      "sha256": "9b79b8bf40983875b090e881703f2d162d18f4a3b85055819cc97f360f85c7d5",
+      "size_bytes": 2253
+    }
+  ],
+  "identity": "vlk.reversible-guest-kernel",
+  "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "program": "list",
+      "seed": "int",
+      "steps": "int"
+    },
+    "media_type": "application/json",
+    "properties": {
+      "program": {
+        "type": "array"
+      },
+      "seed": {
+        "type": "integer"
+      },
+      "steps": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "seed",
+      "program",
+      "steps"
+    ],
+    "required_fields": [
+      "seed",
+      "program",
+      "steps"
+    ],
+    "required_invariants": [
+      "bounded",
+      "deterministic",
+      "zero_float"
+    ],
+    "schema": "vlk.guest-program.request.v1",
+    "type": "object"
+  },
+  "intention": "Execute bounded guest instruction traces with reversible register-state transitions. Domain: reversible-kernel. Operations: step-guest-program, advance-program-counter, emit-state-digest. Tags: peer-export, strict-envelope, reversible-execution.",
+  "invariants": [
+    "reversible-state",
+    "bounded",
+    "deterministic",
+    "zero_float",
+    "content_addressed"
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "pc": "int",
+      "registers": "list",
+      "result_digest": "str",
+      "ticks": "int"
+    },
+    "guaranteed_invariants": [
+      "reversible-state",
+      "deterministic",
+      "zero_float",
+      "content_addressed"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "pc": {
+        "type": "integer"
+      },
+      "registers": {
+        "type": "array"
+      },
+      "result_digest": {
+        "type": "string"
+      },
+      "ticks": {
+        "type": "integer"
+      }
+    },
+    "provided_fields": [
+      "result_digest",
+      "registers",
+      "pc",
+      "ticks"
+    ],
+    "required": [
+      "result_digest",
+      "registers",
+      "pc",
+      "ticks"
+    ],
+    "schema": "vlk.guest-program.result.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:36:47.735Z",
+    "created_by": "Kier73 capability mesh",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "093aa9f8cc895864ccf7127ab1df4f68679276a9d4bb27610f417d4bffbfe473",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/VL-K",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1048576,
+    "max_memory_bytes": 67108864,
+    "max_memory_mb": 64,
+    "max_time_ms": 30000,
+    "max_wall_seconds": 30,
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/VL-K",
+  "source_revision": "fb52f7a654aed5aa14eb6d32c14233ac4a2b227d",
+  "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "5c7b2a89f568fa098fad7568fad93029dc522711394f29b97517e5bb0b6cdeb2",
+    "evidence_record": {
+      "artifact_path": "python/vlk.py",
+      "artifact_sha256": "9b79b8bf40983875b090e881703f2d162d18f4a3b85055819cc97f360f85c7d5",
+      "job_id": 158246229515,
+      "repository": "Kier73/VL-K",
+      "source_revision": "fb52f7a654aed5aa14eb6d32c14233ac4a2b227d",
+      "test_suite": "tests/boot_qemu.py",
+      "test_suite_sha256": "f16791d71bb8cb66ad2c900d6a856756249a37c97943e00a73c558c2e7e6af77",
+      "workflow_conclusion": "success",
+      "workflow_log_sha256": "974ea65de0c287edd3842be4e15de788c264d9c7ec43e857ad856e151fe27820",
+      "workflow_run_id": 51231646725
+    },
+    "evidence_sha256": "5c7b2a89f568fa098fad7568fad93029dc522711394f29b97517e5bb0b6cdeb2",
+    "failed_count": 0,
+    "passed": true,
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/boot_qemu.py",
+      "run:51231646725:success"
+    ],
+    "verifier": "GitHub Actions",
+    "workflow_run_id": 51231646725,
+    "workflow_url": "https://github.com/Kier73/VL-K/actions/runs/51231646725"
+  },
+  "version": "1.0.0"
+}
